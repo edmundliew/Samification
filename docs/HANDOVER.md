@@ -71,6 +71,10 @@ Preserve three directly measurable results, with no unassessed competency domain
 
 Read `ASSESSMENT_EVIDENCE.md` for precise numerators, denominators and limitations. Server actions score an immutable assigned regimen. Preserve action order, UUID idempotency, canonical tray and locked completion. A retry is a subsequent accepted submission, not a tap. Clear all must preserve accepted history. Opening a reference is measurable; reading or understanding it is not. Food instructions and physical dexterity/actual medication taking are not scored. Rules identifier is `TRAY-0.1-PROPOSED`.
 
+## App Review update - 28 November 2026
+
+The owner signed in and withdrew the previous submission for editing. App Store Connect showed build 11 selected. The reviewer attachment was replaced with a ZIP containing all three illustrated role guides, START-HERE.txt and the existing walkthrough MP4. Review Notes now explain the one-device demo, two-device connected flow, temporary patient session limits, Supabase use and the separate administrator portal status. The public description was edited for clarity. Existing review credentials, contact fields, support link and manual release choice were preserved. Apple required-field validation passed and the updated 0.2.0 (11) submission returned **Waiting for Review**, with a **1 Item Submitted** confirmation. This does not resolve the source provenance of build 11 or certify the implementation gaps listed below. The review copy and confirmation are in `handover/app-review-2026-11-28/`.
+
 ## External state and release provenance
 
 These are historical observations, not a live status check on the handover date.

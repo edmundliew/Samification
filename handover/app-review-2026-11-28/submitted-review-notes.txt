@@ -1,0 +1,18 @@
+SAMIFICATION 0.2.0 - REVIEW QUICK START
+The attached ZIP contains START-HERE.txt, clinician and patient illustrated guides, the administrator background guide, and the existing walkthrough video. Screenshots were captured in earlier fictional demo/connected sessions. Connected medication and assignment controls are under the selected admission. The administrator portal is separate; its public deployment is unverified and it is not needed for this app tour.
+
+ONE DEVICE - NO SIGN-IN
+Select Try demo on the welcome screen. In the Clinician preview, open Assign. The four fictional medicines are preconfirmed. Assign a challenge to the fictional patient, open the Patient preview and start the assignment. Read the medication reference, tap/drag medicines into the four-period tray, check an answer and try feedback/hints. Finish and share, then switch to Clinician > Results to inspect every attempt. The demo stays on one device.
+
+CONNECTED WORKFLOW - TWO DEVICES
+Use the clinician credentials supplied in Sign-In Information. The account is scoped to App Review Ward (fictional only). Open Patients > APPLE-REVIEW-001. Inspect the confirmed regimen and save a fresh challenge assignment. Under Patient access, open Pair a patient device > Generate pairing code > Copy pairing code.
+On a second device, choose Play Samification, paste the complete code and continue. The patient does not need an email account. Codes expire after 15 minutes and are single-use for a patient identity. Generate a new code at review time if needed; QR scanning is not connected. Open the assigned challenge, read the medication reference, prepare/check the tray, then Finish & share results and wait for confirmation.
+Back on the clinician device, open Review challenge evidence for the same admission and refresh results. Inspect dose accuracy, schedule placement, first attempt, retries, hints/reference requests and the audit timeline. Record a separate clinical review if desired.
+
+SERVICE AND SESSION NOTES
+Connected authentication and records use Supabase. Staff require approved ward access. Help is available before sign-in and in each workspace. Fully closing the app can lose the temporary patient identity; if needed, generate a fresh code and assignment.
+
+INTENDED USE OF THIS RELEASE
+Use fictional training records. Results describe virtual medication preparation, not actual medication taking, treatment advice or automatic qualification for self-administration. Clinical decisions remain with the care team under local policy. Product images are references and require checking against the supplied medication.
+
+Support: edmund_liew@live.com

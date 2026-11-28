@@ -1,0 +1,47 @@
+SAMIFICATION - APP REVIEW QUICK START
+Prepared 28 November 2026 for the current 0.2.0 review submission.
+
+START HERE
+A single-device tour is available from Try demo on the welcome screen.
+In the Clinician preview, open Assign, assign the preconfirmed fictional medicines
+to a fictional patient, then open the Patient preview. Prepare and check the tray,
+finish/share the result, then switch back to Clinician > Results.
+
+CONNECTED TESTING
+Use the account already supplied in App Review Information. It has clinician access
+to App Review Ward (fictional only). Open Patients > APPLE-REVIEW-001.
+Inspect its confirmed regimen, save a fresh challenge assignment, then open
+Pair a patient device > Generate pairing code > Copy pairing code.
+On a separate patient device, choose Play Samification, paste the complete code,
+and continue. The patient does not need staff credentials.
+Codes expire in 15 minutes and can be claimed by one patient identity. Generate a
+fresh code at review time. If expired or used, generate another.
+Read the medication reference, prepare the four-period tray, check, and select
+Finish & share results. Confirm the result is saved. On the clinician device,
+open Review challenge evidence for the same admission and refresh.
+
+ATTACHMENTS
+1. samification-clinician-guide.pdf - setup, assignment, pairing and evidence.
+2. samification-patient-guide.pdf - joining, game controls and result sharing.
+3. samification-administrator-guide.pdf - background on separate staff access
+   administration. No administrator login is needed for the clinician/patient tour.
+   Public portal deployment has not been verified.
+4. samification-review-walkthrough.mp4 - the existing fictional walkthrough.
+
+SCREENSHOT CONTEXT
+The guides use previously captured app screens. The first two clinician images
+show the local demo; connected medication/assignment controls are within the
+selected patient admission. These images illustrate the workflow and are not
+a new recording of build 11.
+
+SERVICE AND SESSION NOTES
+Connected authentication, admissions and assessment evidence use Supabase.
+The fictional demo works independently on one device. Help is available before
+sign-in and inside each workspace. Closing the app fully can lose the temporary
+patient identity; generate a fresh pairing code and assignment if needed.
+
+WHAT THE RESULTS MEAN
+The app records virtual dose preparation, schedule placement, first attempts,
+subsequent accepted submissions and assistance requests. It does not verify actual
+medication taking, provide treatment advice or automatically approve medication
+self-administration. Use fictional records for this release.
