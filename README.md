@@ -1,5 +1,9 @@
 # Samification
 
+## Claude Code handover — 28 November 2026
+
+Start with [CLAUDE.md](CLAUDE.md) and [the complete handover](docs/HANDOVER.md) on branch `development/v0.2-staff-access`. The source includes the approved build 10 welcome card. Review prototypes, fictional sample CSVs, screenshots and videos are in `handover/`. Open [the user guide](handover/user-guide.html) in a browser after cloning. The checkpoints below describe historical development states; consult the handover for later release observations and unresolved gaps.
+
 SwiftUI iPhone/iPad medication assessment app with Supabase-backed clinician and patient workflows. Development checkpoint, 8 November 2026; use fictional data only.
 
 The app opens with **Play Samification**, **Staff sign-in**, and a separate **Try demo** entry. Patients see pairing and assigned challenges only. Approved clinicians enter the Patients workspace; medication review, assignments, pairing, evidence and reviews are grouped by admission. Mobile administrator controls have been removed. The separate administrator portal is in `web/admin`; it is prepared locally and not yet deployed to Cloudflare.
@@ -15,7 +19,7 @@ The shared tester Help guide is available before sign-in and in the patient and 
 1. Install full Xcode with an iOS SDK (Xcode 15 or newer; latest compatible stable version preferred).
 2. Open `Samification.xcodeproj`. Select the **Samification** scheme.
 3. Select an iPhone or iPad simulator and run. No developer team is needed for simulator builds.
-4. For a device, set your Apple development team in Signing & Capabilities. Bundle ID availability and App Store registration are not yet verified.
+4. For a device, set your Apple development team in Signing & Capabilities. The registered bundle ID is com.edmundliew.samification. Check current signing and App Store Connect status before a release.
 
 Use Try demo to assign a fictional challenge, preview Patient, play and share, then return to Clinician → Results. Exit demo to use the real pairing or staff entry. Administrator access is managed in the separate web portal.
 
@@ -48,7 +52,7 @@ xcodebuild -project Samification.xcodeproj -scheme Samification \
 - `docs/`: requirements, release notes, and backend boundaries.
 - `Config/`: local configuration example. Real secrets and signing files are ignored.
 
-Package photos were supplied by the project owner for the demo. They are not verified product-identification images or licensed catalogue assets. They only appear with the demo product's original strength. Imported products use labelled pill icons until a verified catalogue is implemented.
+Package photos were supplied by the project owner for the demo. The owner confirmed permission to use these four photos on 13 November 2026. They have not been validated as a maintained product-identification catalogue. They only appear with the demo product's original strength. Imported products use labelled pill icons until a verified catalogue is implemented.
 
 ## Backend checkpoints
 

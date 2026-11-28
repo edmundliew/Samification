@@ -1,0 +1,237 @@
+<div id="sam-role-flows" class="viz-carousel viz-dotted-background" aria-label="Samification navigation concepts">
+  <section data-variant="Next action" data-flow="tasks" aria-label="Next action">
+    <div class="sam-preview"></div>
+  </section>
+  <section data-variant="Patient record" data-flow="record" aria-label="Patient record" hidden>
+    <div class="sam-preview"></div>
+  </section>
+  <section data-variant="Guided handoff" data-flow="guided" aria-label="Guided handoff" hidden>
+    <div class="sam-preview"></div>
+  </section>
+</div>
+<style>
+#sam-role-flows {
+  --sam-bg: light-dark(#eff5f5,#151e21);
+  --sam-sheet: light-dark(#fff,#1e2b2e);
+  --sam-ink: light-dark(#142d33,#edf6f7);
+  --sam-muted: light-dark(#4d6368,#b1c4c8);
+  --sam-line: light-dark(#d3e2e3,#3d5053);
+  --sam-soft: light-dark(#dff4f1,#243e3d);
+  --sam-accent: light-dark(#00655c,#96e4d6);
+  --sam-on-accent: light-dark(#fff,#112c29);
+  color-scheme: light dark;
+  font-family: system-ui,sans-serif;
+}
+#sam-role-flows [hidden] { display:none !important; }
+#sam-role-flows [data-flow] { padding:14px 8px 0; min-height:655px; box-sizing:border-box; }
+#sam-role-flows .sam-preview { max-width:480px; margin:auto; color:var(--sam-ink); }
+#sam-role-flows button, #sam-role-flows input { font:inherit; box-sizing:border-box; }
+#sam-role-flows .sam-switch { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px; }
+#sam-role-flows .sam-switch span { font-size:12px; color:var(--sam-muted); margin-right:4px; }
+#sam-role-flows button { cursor:inherit; }
+#sam-role-flows .sam-switch button, #sam-role-flows .sam-soft-button, #sam-role-flows .sam-nav button {
+  min-height:44px; border:1px solid var(--sam-line); border-radius:10px; background:var(--sam-sheet); color:var(--sam-ink); padding:7px 11px;
+}
+#sam-role-flows button[aria-pressed="true"] { color:var(--sam-accent); background:var(--sam-soft); }
+#sam-role-flows .sam-screen { border:1px solid var(--sam-line); border-radius:23px; background:var(--sam-bg); overflow:hidden; }
+#sam-role-flows .sam-shell { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:5px; padding:12px 16px; background:var(--sam-sheet); border-bottom:1px solid var(--sam-line); font-size:13px; font-weight:700; }
+#sam-role-flows .sam-shell span { color:var(--sam-muted); font-weight:500; }
+#sam-role-flows .sam-content { min-height:397px; box-sizing:border-box; padding:15px 16px; display:grid; align-content:start; gap:12px; }
+#sam-role-flows h2 { margin:0; font-size:24px; letter-spacing:-.035em; line-height:1.15; }
+#sam-role-flows h3 { margin:0; font-size:16px; line-height:1.25; }
+#sam-role-flows p { margin:0; font-size:14px; line-height:1.42; }
+#sam-role-flows .sam-muted { color:var(--sam-muted); }
+#sam-role-flows .sam-sub { font-size:12px; color:var(--sam-muted); margin-bottom:4px; }
+#sam-role-flows .sam-card { background:var(--sam-sheet); border:1px solid var(--sam-line); border-radius:14px; padding:12px; display:grid; gap:8px; }
+#sam-role-flows .sam-highlight { background:var(--sam-soft); }
+#sam-role-flows .sam-primary { border:1px solid transparent; min-height:46px; border-radius:11px; background:var(--sam-accent); color:var(--sam-on-accent); padding:8px 12px; font-weight:700; text-align:center; width:100%; }
+#sam-role-flows .sam-link { border:0; background:none; color:var(--sam-accent); min-height:44px; padding:4px 0; text-align:left; justify-self:start; font-weight:650; }
+#sam-role-flows .sam-nav { padding:7px 12px; background:var(--sam-sheet); border-top:1px solid var(--sam-line); display:flex; flex-wrap:wrap; gap:6px; }
+#sam-role-flows .sam-nav button { flex:1; font-size:13px; }
+#sam-role-flows .sam-list { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+#sam-role-flows .sam-list li { padding:7px 0; border-top:1px solid var(--sam-line); font-size:13px; }
+#sam-role-flows .sam-steps { display:flex; gap:5px; flex-wrap:wrap; font-size:12px; color:var(--sam-muted); }
+#sam-role-flows .sam-steps span { border-radius:7px; padding:4px 6px; background:var(--sam-sheet); }
+#sam-role-flows .sam-steps [aria-current="step"] { background:var(--sam-soft); color:var(--sam-accent); font-weight:700; }
+#sam-role-flows .sam-label { display:block; font-size:13px; font-weight:650; }
+#sam-role-flows .sam-field { width:100%; border:1px solid var(--sam-line); border-radius:9px; background:var(--sam-sheet); color:var(--sam-ink); padding:10px; text-transform:uppercase; min-height:44px; }
+#sam-role-flows .sam-code { font-size:24px; letter-spacing:.15em; font-weight:700; }
+#sam-role-flows .sam-doses { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+#sam-role-flows .sam-doses button { font-size:13px; overflow-wrap:anywhere; }
+#sam-role-flows .sam-error { font-weight:650; }
+@media(max-width:400px) { #sam-role-flows [data-flow] { min-height:715px; } #sam-role-flows .sam-content { padding-inline:12px; } }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('sam-role-flows');
+  const names = {
+    tasks: { clinician: 'Worklist', patient: 'To do' },
+    record: { clinician: 'Patients', patient: 'Challenges' },
+    guided: { clinician: 'Patients', patient: 'My challenge' }
+  };
+  const btn = (label, key, kind = 'primary') =>
+    '<button class="sam-' + kind + ' cursor-interaction" type="button" data-go="' + key + '">' + label + '</button>';
+  const title = (heading, context = '') =>
+    '<header>' + (context ? '<p class="sam-sub">' + context + '</p>' : '') + '<h2>' + heading + '</h2></header>';
+  const card = (html, featured = false) => '<div class="sam-card' + (featured ? ' sam-highlight' : '') + '">' + html + '</div>';
+  const medicationList = '<ul class="sam-list"><li>Practice medicine A · 1 tablet · Morning</li><li>Practice medicine B · 1 tablet · Bedtime</li></ul>';
+  const appointment = 'Jamie Tan · Admission DEMO-024 · Ward 5B';
+  const progress = (labels, current) => '<div class="sam-steps" aria-label="Workflow steps">' +
+    labels.map((label, i) => '<span' + (i === current ? ' aria-current="step"' : '') + '>' + label + '</span>').join('') + '</div>';
+
+  for (const concept of root.querySelectorAll('[data-flow]')) {
+    const flow = concept.dataset.flow;
+    const mount = concept.querySelector('.sam-preview');
+    const state = {
+      role: 'clinician', clinician: 'home', patient: 'home',
+      confirmed: false, assigned: false, paired: false, checked: false, sent: false,
+      selected: '', reference: false, submits: 0, firstCorrect: false, error: ''
+    };
+    const roleButton = (role, label) =>
+      '<button class="cursor-interaction" type="button" data-role="' + role + '" aria-pressed="' + (state.role === role) + '">' + label + '</button>';
+    const secondary = (label, key) => btn(label, key, 'soft-button');
+
+    function clinicianHome() {
+      if (flow === 'tasks') {
+        const next = state.sent ? ['Review submitted result', 'results'] : state.assigned ? ['Show game code','code'] : state.confirmed ? ['Assign challenge','assign'] : ['Review medications','meds'];
+        return title('Worklist', 'Ward 5B') + card('<p class="sam-sub">' + (state.sent ? 'Ready to review' : state.assigned ? 'Waiting for patient' : 'Needs your attention') + '</p><h3>Jamie Tan</h3><p class="sam-muted">Admission DEMO-024</p>' + btn(...next), true) +
+          card('<h3>Patient record</h3>' + btn('Open Jamie’s admission','chart','link'));
+      }
+      if (flow === 'guided') {
+        return title('Patients', 'Ward 5B') + card('<h3>Jamie Tan</h3><p class="sam-muted">Admission DEMO-024</p>' + btn(state.sent ? 'Review result' : state.assigned ? 'Show game code' : state.confirmed ? 'Continue setup' : 'Set up challenge', state.sent ? 'results' : state.assigned ? 'code' : state.confirmed ? 'assign' : 'meds'), true);
+      }
+      return title('Patients', 'Ward 5B') + card('<h3>Jamie Tan</h3><p class="sam-muted">Admission DEMO-024</p>' + btn('Open patient record', 'chart'), true);
+    }
+
+    function clinicianScreen(page) {
+      const heading = text => title(text, appointment);
+      if (page === 'home') return clinicianHome();
+      if (page === 'chart') return heading('Patient record') +
+        card('<p class="sam-sub">Medication list</p><h3>' + (state.confirmed ? 'Confirmed list · Version 1' : 'Draft list') + '</h3>' + secondary('Review medications','meds')) +
+        card('<p class="sam-sub">Challenge</p><h3>' + (state.sent ? 'Submitted' : state.assigned ? 'Assigned' : 'Awaiting setup') + '</h3><div class="sam-doses">' +
+          secondary(state.assigned ? 'Show game code' : 'Assign challenge',state.assigned ? 'code' : 'assign') + secondary('Review results','results') + '</div>');
+      if (page === 'meds') return heading('Review medications') +
+        (flow === 'guided' ? progress(['Review', 'Assign', 'Game code'],0) : '') +
+        card('<h3>' + (state.confirmed ? 'Confirmed list · Version 1' : 'Imported list · 2 medicines') + '</h3>' + medicationList +
+          btn(state.confirmed ? 'Continue to assignment' : 'Confirm medication list', state.confirmed ? 'assign' : 'confirm'), true);
+      if (page === 'assign') return heading('Assign challenge') +
+        (flow === 'guided' ? progress(['Review', 'Assign', 'Game code'],1) : '') +
+        card(state.confirmed ? '<h3>Daily tray practice</h3><p class="sam-muted">Medication list · Version 1</p>' + btn(state.assigned ? 'Show game code' : 'Assign to Jamie',state.assigned ? 'code' : 'publish') :
+          '<p>Confirm the medication list to continue.</p>' + btn('Review medications','meds'), true);
+      if (page === 'code') return heading('Game code') +
+        (flow === 'guided' ? progress(['Review', 'Assign', 'Game code'],2) : '') +
+        card('<h3>Daily tray practice</h3><p class="sam-muted">Give Jamie this code to open the assigned challenge.</p><p class="sam-code">DEMO24</p><p class="sam-sub">Sample code</p>', true) +
+        btn('View patient record','chart','link');
+      if (page === 'results') return heading('Challenge results') +
+        card(state.sent ? '<h3>Daily tray practice · Submitted</h3><ul class="sam-list"><li>First attempt · ' + (state.firstCorrect ? 'Correct' : 'Needs correction') + '</li><li>Retries · ' + (state.submits - 1) + '</li><li>Final tray · Correct</li></ul><p class="sam-muted">Evidence from the practice challenge.</p>' :
+          '<h3>No submission yet</h3><p class="sam-muted">Results appear here after the patient sends their challenge.</p>', true);
+      return title('Help') + card('<h3>Set up a patient challenge</h3><p>Confirm the medication list, assign the challenge and give the patient a game code. Open the patient record to review submitted results.</p>');
+    }
+
+    function patientHome() {
+      const heading = names[flow].patient;
+      if (state.sent) return title(heading) + card('<h3>Daily tray practice</h3><p>Your result was sent to your care team.</p>' + secondary('View completion','receipt'), true);
+      if (!state.paired && flow === 'guided') return title('Join your challenge') + codeForm();
+      if (!state.paired) return title(heading) + card('<h3>Join your care team’s challenge</h3><p class="sam-muted">Use the game code from your care team.</p>' + btn('Enter game code','join'), flow === 'tasks');
+      const task = '<h3>Daily tray practice</h3><p class="sam-muted">Assigned by your care team · Practice simulation</p>';
+      if (flow === 'guided') return title(heading) + progress(['Join', 'Practise', 'Send'],1) + card(task + btn('Start practice','tray'), true);
+      if (flow === 'record') return title(heading) + card('<p class="sam-sub">Assigned challenge</p>' + task + btn('View challenge','detail'));
+      return title(heading) + card('<p class="sam-sub">Up next</p>' + task + btn('Start challenge','tray'), true);
+    }
+
+    function codeForm() {
+      return card('<form class="sam-list" data-code-form><label class="sam-label">Game code<input class="sam-field" name="code" autocomplete="off" placeholder="DEMO24" required></label>' +
+        (state.error ? '<p class="sam-error" role="alert">' + state.error + '</p>' : '') +
+        '<button class="sam-primary cursor-interaction" type="submit">Join challenge</button><p class="sam-sub">Try the sample code DEMO24.</p></form>');
+    }
+
+    function patientScreen(page) {
+      if (page === 'home') return patientHome();
+      if (page === 'join') return title('Enter game code') + codeForm();
+      if (page === 'detail') return title('Daily tray practice') + card('<h3>Medication reference</h3>' + medicationList + btn('Start challenge','tray'));
+      if (page === 'tray') return title('Daily tray practice') +
+        (flow === 'guided' ? progress(['Join', 'Practise', 'Send'],1) : '') +
+        card('<h3>Where does practice medicine A go?</h3>' +
+          '<div class="sam-doses">' + ['Morning','Afternoon','Evening','Bedtime'].map(choice =>
+            '<button class="sam-soft-button cursor-interaction" type="button" aria-pressed="' + (state.selected === choice) + '" data-choice="' + choice + '">' + choice + '</button>').join('') + '</div>' +
+          (state.error ? '<p role="alert" class="sam-error">' + state.error + '</p>' : '') +
+          btn('Check practice tray','check') + btn(state.reference ? 'Hide medication reference' : 'View medication reference','reference','link') + (state.reference ? medicationList : ''), true);
+      if (page === 'share') return title('Practice complete') +
+        (flow === 'guided' ? progress(['Join', 'Practise', 'Send'],2) : '') +
+        card('<h3>Correct placement</h3><p>Send your practice result to your care team.</p>' + btn('Send result','send'), true);
+      if (page === 'receipt') return title('Result sent') + card('<h3>Daily tray practice</h3><p>Your care team can now review your submission.</p>' + btn('Back to challenges','home'), true);
+      return title('Help') + card('<h3>Need a game code?</h3><p>Ask the care team who assigned your challenge. If a code has expired, ask them for a new one.</p>');
+    }
+
+    function render(focus = false) {
+      const person = state.role;
+      const page = state[person];
+      const help = page === 'help';
+      mount.innerHTML = '<div class="sam-switch" role="group" aria-label="Preview role"><span>Fictional preview</span>' +
+        roleButton('clinician','Clinician') + roleButton('patient','Patient') + '</div>' +
+        '<div class="sam-screen"><div class="sam-shell">Samification <span>' + (person === 'clinician' ? 'Clinician' : 'Patient') + '</span></div>' +
+        '<div class="sam-content" aria-live="polite">' + (person === 'clinician' ? clinicianScreen(page) : patientScreen(page)) + '</div>' +
+        '<nav class="sam-nav" aria-label="App navigation"><button class="cursor-interaction" type="button" data-go="home" aria-pressed="' + !help + '">' + names[flow][person] +
+        '</button><button class="cursor-interaction" type="button" data-go="help" aria-pressed="' + help + '">Help</button></nav></div>';
+      if (focus) {
+        const heading = mount.querySelector('h2');
+        heading.setAttribute('tabindex','-1');
+        heading.focus({preventScroll:true});
+      }
+    }
+
+    mount.addEventListener('submit', event => {
+      if (!event.target.matches('[data-code-form]')) return;
+      event.preventDefault();
+      if (event.target.elements.code.value.trim().toUpperCase() !== 'DEMO24') {
+        state.error = 'Use the sample code DEMO24.';
+      } else if (!state.assigned) {
+        state.error = 'No challenge assigned yet. Assign it in the clinician preview first.';
+      } else {
+        state.paired = true;
+        state.patient = 'home';
+        state.error = '';
+      }
+      render(true);
+    });
+    mount.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || button.type === 'submit') return;
+      const { role, go, choice } = button.dataset;
+      if (role && role !== state.role) {
+        state.role = role;
+      } else if (choice) {
+        state.selected = choice;
+      } else if (go === 'confirm') {
+        state.confirmed = true;
+        state.clinician = flow === 'guided' ? 'assign' : flow === 'record' ? 'chart' : 'home';
+      } else if (go === 'publish') {
+        state.assigned = true;
+        state.clinician = 'code';
+      } else if (go === 'reference') {
+        state.reference = !state.reference;
+      } else if (go === 'check') {
+        if (state.selected) {
+          state.submits++;
+          if (state.submits === 1) state.firstCorrect = state.selected === 'Morning';
+          if (state.selected === 'Morning') state.patient = 'share';
+          else state.error = 'Try another time. Check the practice medication reference.';
+        } else {
+          state.error = 'Choose a time first.';
+        }
+      } else if (go === 'send') {
+        state.sent = true;
+        state.patient = 'receipt';
+      } else if (go) {
+        state[state.role] = go;
+      } else {
+        return;
+      }
+      if (go !== 'check') state.error = '';
+      render(!choice);
+      if (choice) mount.querySelector('[data-choice="' + choice + '"]').focus({preventScroll:true});
+    });
+    render();
+  }
+})();
+</script>

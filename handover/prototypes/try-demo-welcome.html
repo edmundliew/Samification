@@ -1,0 +1,152 @@
+<div id="sam-demo-welcome" class="viz-carousel viz-dotted-background" aria-label="Samification welcome screen designs">
+  <section data-variant="Demo first" aria-label="Demo first" class="sam-stage">
+    <div class="sam-phone sam-first">
+      <header class="sam-intro">
+        <span class="sam-brand"><i data-lucide="pill" aria-hidden="true"></i></span>
+        <h2>Samification</h2>
+        <p>Build confidence with your medicines.</p>
+      </header>
+      <div class="sam-actions">
+        <div class="sam-demo" aria-label="Demo first button">
+          <button class="sam-cta cursor-interaction" type="button" aria-describedby="sam-first-hint"><i data-lucide="circle-play" aria-hidden="true"></i><span>Try demo</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+          <p id="sam-first-hint">Try it with fictional records. No sign-in or game code needed.</p>
+        </div>
+        <div class="sam-entry"><strong><i data-lucide="qr-code" aria-hidden="true"></i> Play Samification</strong><span>For patients · Enter your care team’s game code</span></div>
+        <div class="sam-entry"><strong><i data-lucide="contact" aria-hidden="true"></i> Staff sign-in</strong><span>For clinicians · Access your ward and patients</span></div>
+      </div>
+      <footer><span><i data-lucide="circle-help" aria-hidden="true"></i> Help · Start here</span><p>Development build · Use fictional data only</p></footer>
+    </div>
+  </section>
+  <section data-variant="Bigger button, same order" aria-label="Bigger button, same order" class="sam-stage" hidden>
+    <div class="sam-phone sam-familiar">
+      <header class="sam-intro">
+        <span class="sam-brand"><i data-lucide="pill" aria-hidden="true"></i></span>
+        <h2>Samification</h2>
+        <p>Build confidence with your medicines.</p>
+      </header>
+      <div class="sam-actions">
+        <div class="sam-entry"><strong><i data-lucide="qr-code" aria-hidden="true"></i> Play Samification</strong><span>For patients · Enter your care team’s game code</span></div>
+        <div class="sam-entry"><strong><i data-lucide="contact" aria-hidden="true"></i> Staff sign-in</strong><span>For clinicians · Access your ward and patients</span></div>
+        <div class="sam-demo" aria-label="Full width demo button">
+          <button class="sam-cta cursor-interaction" type="button" aria-describedby="sam-familiar-hint"><i data-lucide="circle-play" aria-hidden="true"></i><span>Try demo</span></button>
+          <p id="sam-familiar-hint">Try it with fictional records. No sign-in or game code needed.</p>
+        </div>
+      </div>
+      <footer><span><i data-lucide="circle-help" aria-hidden="true"></i> Help · Start here</span><p>Development build · Use fictional data only</p></footer>
+    </div>
+  </section>
+  <section data-variant="Gameplay preview card" aria-label="Gameplay preview card" class="sam-stage" hidden>
+    <div class="sam-phone sam-featured">
+      <header class="sam-intro">
+        <span class="sam-brand"><i data-lucide="pill" aria-hidden="true"></i></span>
+        <h2>Samification</h2>
+        <p>Build confidence with your medicines.</p>
+      </header>
+      <div class="sam-actions">
+        <div class="sam-demo" aria-label="Gameplay card demo button">
+          <div class="sam-feature">
+            <div><strong>Build a practice tray</strong><p id="sam-card-hint">Fictional records. No sign-in or game code needed.</p></div>
+            <div class="sam-mini" aria-hidden="true"><span><i data-lucide="sunrise"></i><b>A</b></span><span><i data-lucide="sun"></i></span><span><i data-lucide="sunset"></i></span><span><i data-lucide="moon"></i><b>B</b></span></div>
+          </div>
+          <button class="sam-cta cursor-interaction" type="button" aria-describedby="sam-card-hint"><i data-lucide="circle-play" aria-hidden="true"></i><span>Try demo</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        </div>
+        <div class="sam-entry"><strong><i data-lucide="qr-code" aria-hidden="true"></i> Play Samification</strong><span>For patients · Enter your care team’s game code</span></div>
+        <div class="sam-entry"><strong><i data-lucide="contact" aria-hidden="true"></i> Staff sign-in</strong><span>For clinicians · Access your ward and patients</span></div>
+      </div>
+      <footer><span><i data-lucide="circle-help" aria-hidden="true"></i> Help · Start here</span><p>Development build · Use fictional data only</p></footer>
+    </div>
+  </section>
+</div>
+<style>
+#sam-demo-welcome .sam-stage { padding: 14px 8px 0; min-height: 655px; }
+#sam-demo-welcome .sam-stage[hidden] { display: none; }
+#sam-demo-welcome .sam-phone {
+  color-scheme: light dark;
+  --sam-paper: light-dark(#fff,#151a1c);
+  --sam-ink: light-dark(#151b1d,#f2f7f7);
+  --sam-muted: light-dark(#536267,#bac7c9);
+  --sam-wash: light-dark(#ecf7f7,#223437);
+  --sam-line: light-dark(#d5e5e7,#405456);
+  --sam-teal: light-dark(#087179,#78dfe0);
+  --sam-cta-fill: #00747d;
+  --sam-demo-height: 58px;
+  width: min(100%,380px);
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 23px clamp(17px,5vw,26px) 21px;
+  border: 1px solid var(--sam-line);
+  border-radius: 30px;
+  background: var(--sam-paper);
+  color: var(--sam-ink);
+  font: 15px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+#sam-demo-welcome .sam-intro { margin-bottom: 19px; }
+#sam-demo-welcome .sam-brand { display: inline-flex; color: var(--sam-teal); margin-bottom: 7px; }
+#sam-demo-welcome .sam-brand svg { width: 29px; height: 29px; }
+#sam-demo-welcome h2 { margin: 0 0 5px; color: var(--sam-ink); font-size: 31px; font-weight: 720; letter-spacing: -.045em; }
+#sam-demo-welcome p { margin: 0; color: var(--sam-muted); }
+#sam-demo-welcome .sam-actions { display: grid; gap: 11px; }
+#sam-demo-welcome .sam-entry { display: grid; gap: 4px; border-radius: 16px; background: var(--sam-wash); padding: 12px 14px; }
+#sam-demo-welcome .sam-entry strong, #sam-demo-welcome footer span { display: flex; align-items: center; gap: 8px; }
+#sam-demo-welcome .sam-entry strong { font-size: 17px; }
+#sam-demo-welcome .sam-entry span, #sam-demo-welcome .sam-demo p { font-size: 13px; }
+#sam-demo-welcome .sam-entry svg, #sam-demo-welcome footer svg { width: 17px; height: 17px; flex: none; }
+#sam-demo-welcome .sam-cta {
+  display: flex; width: 100%; box-sizing: border-box; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--sam-demo-height); padding: 10px 15px; border: 0; border-radius: 15px;
+  background: var(--sam-cta-fill); color: white; font: 700 21px/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+#sam-demo-welcome .sam-cta svg { flex: none; width: 22px; height: 22px; }
+#sam-demo-welcome .sam-cta:hover { filter: brightness(1.08); }
+#sam-demo-welcome .sam-cta:active { filter: brightness(.93); }
+#sam-demo-welcome .sam-cta:focus-visible { outline: 2px solid var(--sam-teal); outline-offset: 3px; }
+#sam-demo-welcome .sam-first .sam-cta span, #sam-demo-welcome .sam-featured .sam-cta span { flex: 1; text-align: left; }
+#sam-demo-welcome .sam-demo > p { margin: 7px 1px 1px; }
+#sam-demo-welcome .sam-familiar .sam-demo { border-top: 1px solid var(--sam-line); margin-top: 3px; padding-top: 13px; }
+#sam-demo-welcome .sam-familiar .sam-demo > p { text-align: center; }
+#sam-demo-welcome .sam-featured .sam-demo { background: var(--sam-wash); border: 1px solid var(--sam-line); border-radius: 19px; padding: 12px; }
+#sam-demo-welcome .sam-feature { display: grid; gap: 8px; margin: 0 0 11px; }
+#sam-demo-welcome .sam-feature strong { font-size: 17px; }
+#sam-demo-welcome .sam-mini { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; }
+#sam-demo-welcome .sam-mini span { display: flex; gap: 5px; align-items: center; justify-content: center; height: 29px; border-radius: 6px; border: 1px solid var(--sam-line); background: var(--sam-paper); color: var(--sam-teal); }
+#sam-demo-welcome .sam-mini b { font-size: 12px; }
+#sam-demo-welcome .sam-mini svg { width: 14px; height: 14px; }
+#sam-demo-welcome footer { display: grid; gap: 8px; margin-top: 17px; }
+#sam-demo-welcome footer span { color: var(--sam-teal); font-weight: 600; }
+#sam-demo-welcome footer p { font-size: 12px; }
+#sam-demo-welcome .sam-demo-state { margin-top: 9px; padding: 9px 10px; background: var(--sam-wash); color: var(--sam-ink); border-radius: 9px; font-size: 13px; }
+#sam-demo-welcome .sam-demo-state[hidden] { display: none; }
+@media (max-width:370px) { #sam-demo-welcome .sam-stage { min-height: 690px; } }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('sam-demo-welcome');
+  for (const panel of root.querySelectorAll('.sam-stage')) {
+    const demo = panel.querySelector('.sam-demo');
+    const button = demo.querySelector('.sam-cta');
+    const phone = panel.querySelector('.sam-phone');
+    const status = document.createElement('div');
+    status.className = 'sam-demo-state';
+    status.setAttribute('role', 'status');
+    status.id = button.getAttribute('aria-describedby') + '-state';
+    status.textContent = 'Fictional demo · Patient and clinician previews';
+    status.hidden = true;
+    button.setAttribute('aria-controls', status.id);
+    button.setAttribute('aria-expanded', 'false');
+    demo.append(status);
+    button.addEventListener('click', () => {
+      status.hidden = !status.hidden;
+      button.setAttribute('aria-expanded', String(!status.hidden));
+    });
+    if (globalThis.Tweak) {
+      const state = { height: 58, fill: '#00747d' };
+      const tweak = new Tweak({ container: demo, onChange: () => {
+        phone.style.setProperty('--sam-demo-height', state.height + 'px');
+        phone.style.setProperty('--sam-cta-fill', state.fill);
+      } });
+      tweak.addSlider(state, 'height', { label: 'Button height', min: 48, max: 76, unit: 'px' });
+      tweak.addColorPicker(state, 'fill', { label: 'Button color', reference: '--sam-cta-fill' });
+    }
+  }
+})();
+</script>

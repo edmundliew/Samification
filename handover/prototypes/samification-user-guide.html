@@ -1,0 +1,92 @@
+<div id="samification-user-guide">
+  <h2>Using Samification</h2>
+  <p class="guide-intro">Training release · Use fictional records</p>
+  <div class="guide-flow" aria-label="Connected workflow">
+    <span><i data-lucide="clipboard-list" aria-hidden="true"></i>Clinician reviews medicines</span>
+    <span aria-hidden="true">→</span>
+    <span><i data-lucide="key-round" aria-hidden="true"></i>Assigns challenge + game code</span>
+    <span aria-hidden="true">→</span>
+    <span><i data-lucide="pill" aria-hidden="true"></i>Patient plays + shares</span>
+    <span aria-hidden="true">→</span>
+    <span><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i>Clinician reviews evidence</span>
+  </div>
+  <div class="nav nav-pills" role="tablist" aria-label="Choose your guide">
+    <button class="nav-link active" role="tab" aria-selected="true" id="sg-demo" aria-controls="sg-demo-panel" type="button">Try demo</button>
+    <button class="nav-link" role="tab" aria-selected="false" id="sg-clinician" aria-controls="sg-clinician-panel" type="button">Clinician</button>
+    <button class="nav-link" role="tab" aria-selected="false" id="sg-patient" aria-controls="sg-patient-panel" type="button">Patient</button>
+    <button class="nav-link" role="tab" aria-selected="false" id="sg-admin" aria-controls="sg-admin-panel" type="button">Administrator</button>
+    <button class="nav-link" role="tab" aria-selected="false" id="sg-help" aria-controls="sg-help-panel" type="button">Troubleshooting</button>
+  </div>
+  <section role="tabpanel" id="sg-demo-panel" aria-labelledby="sg-demo">
+    <h3>Explore on one device</h3>
+    <ol class="guide-steps">
+      <li><strong>Open Try demo</strong><p>On the welcome screen, tap the large Try demo button. No account or game code is required.</p></li>
+      <li><strong>Preview the clinician</strong><p>Open Medications to inspect the fictional list. Four demo medicines are already confirmed. Open Assign, choose the fictional patient and assign a challenge.</p></li>
+      <li><strong>Preview the patient</strong><p>Use the demo’s role selector to choose Patient. Open Challenges and start the assigned challenge.</p></li>
+      <li><strong>Prepare the daily tray</strong><p>Choose a day period, then tap a medication image to add a tablet. You can also drag the image into a tray compartment. Tap a tray tablet to remove it.</p></li>
+      <li><strong>Check and share</strong><p>Tap Check my daily tray. Try an incorrect answer to see the feedback and hint. Correct the tray, check again, then finish and share.</p></li>
+      <li><strong>Review the result</strong><p>Switch back to Clinician and open Results. Compare the first attempt, retries and assistance with the final tray.</p></li>
+    </ol>
+    <p class="guide-note">The role selector belongs to the fictional demo. Demo records stay on that device.</p>
+  </section>
+  <section role="tabpanel" id="sg-clinician-panel" aria-labelledby="sg-clinician" hidden>
+    <h3>Set up and review a connected challenge</h3>
+    <ol class="guide-steps">
+      <li><strong>Sign in as staff</strong><p>Choose Staff sign-in and enter your email and password. A clinician needs approved ward access.</p></li>
+      <li><strong>Open the patient admission</strong><p>In Patients, select the correct admission within your ward. Check the identity before importing or assigning anything.</p></li>
+      <li><strong>Import and verify the CSV</strong><p>Review every included medicine. Correct display names, check dose and strength, confirm tablet quantity, day periods and directions, then confirm the regimen.</p></li>
+      <li><strong>Assign the challenge</strong><p>Choose practice or assessment as appropriate and save the assignment against the confirmed medication list.</p></li>
+      <li><strong>Give the patient a game code</strong><p>Open Pair a patient device and generate a fresh pairing code. Give the complete code to the patient for their separate device. It expires after 15 minutes and is single-use for a patient identity.</p></li>
+      <li><strong>Review the submission</strong><p>Open Review challenge evidence for the same admission. Refresh results if needed. Inspect the recorded attempts, errors, hints, references and timestamps, then save your separate clinical review.</p></li>
+    </ol>
+    <p class="guide-note">Connected clinician tabs are Patients, Account and Help. Medication review, assignment and results are inside the selected admission.</p>
+  </section>
+  <section role="tabpanel" id="sg-patient-panel" aria-labelledby="sg-patient" hidden>
+    <h3>Play your assigned challenge</h3>
+    <ol class="guide-steps">
+      <li><strong>Join with your game code</strong><p>On your device, choose Play Samification. Paste the complete game code from your care team and continue. You do not need a staff email account.</p></li>
+      <li><strong>Open the challenge</strong><p>Refresh assigned challenges if needed, then open the medication challenge.</p></li>
+      <li><strong>Check your medication reference</strong><p>Read the assigned names, tablet quantities and instructions. This is a virtual practice task.</p></li>
+      <li><strong>Fill your tray</strong><p>Select Morning, Afternoon, Evening or Bedtime. Tap an image to add one tablet to that time, or drag the image into a compartment. Swipe sideways to see more medicines.</p></li>
+      <li><strong>Make changes and check</strong><p>Tap a tray tablet to remove it. Clear all empties the working tray. Tap Check my daily tray. Incorrect feedback is red. Ask for a hint appears after an incorrect answer. Correct feedback is green.</p></li>
+      <li><strong>Finish and share results</strong><p>Check your latest tray, then tap Finish &amp; share results and wait for confirmation. Your saved challenge locks and becomes available to the clinician.</p></li>
+    </ol>
+    <p class="guide-note">Use Help and return to Play as needed. Keep the app session open. Completely closing the app currently loses the temporary patient sign-in and may require a new code and challenge.</p>
+  </section>
+  <section role="tabpanel" id="sg-admin-panel" aria-labelledby="sg-admin" hidden>
+    <h3>Manage staff access</h3>
+    <ol class="guide-steps">
+      <li><strong>Use the administrator portal</strong><p>Administrator controls are separate from the iPhone and iPad app. Ask the project owner for the deployed portal address. Deployment still needs verification.</p></li>
+      <li><strong>Review pending requests</strong><p>Sign in with an approved administrator identity. Check the requester and the requested ward before making an access decision.</p></li>
+      <li><strong>Approve, reject or suspend</strong><p>Approve appropriate clinician ward access or reject the request with a reason. Review access regularly and suspend or resume it when appropriate.</p></li>
+      <li><strong>Check the audit history</strong><p>Review the recorded access decisions. Email verification or belonging to a particular domain does not automatically approve a role.</p></li>
+    </ol>
+  </section>
+  <section role="tabpanel" id="sg-help-panel" aria-labelledby="sg-help" hidden>
+    <h3>When something does not work</h3>
+    <dl class="guide-help">
+      <dt>No game code</dt><dd>Ask the clinician to save a challenge assignment and generate a pairing code. Use Try demo to explore independently.</dd>
+      <dt>Code expired or already used</dt><dd>Ask for a new code. Paste the whole code into Play Samification.</dd>
+      <dt>No assigned challenge</dt><dd>Refresh. Ask the clinician to check the admission and current assignment. Completed or superseded challenges need a fresh assignment.</dd>
+      <dt>Staff sign-in works but access is missing</dt><dd>Ask an administrator to check active clinician membership for the correct ward.</dd>
+      <dt>Results are missing</dt><dd>On the patient device, confirm Finish &amp; share completed. On the clinician device, reopen the same admission and refresh evidence.</dd>
+      <dt>What does the score mean?</dt><dd>It measures virtual dose preparation, time placement and assistance/retries. Review first attempts and extras as well as the final answer. A game result does not automatically approve self-administration or verify medication taking.</dd>
+    </dl>
+  </section>
+</div>
+<style>
+#samification-user-guide { color:var(--foreground); }
+#samification-user-guide .guide-intro { color:var(--muted-foreground); margin:.5rem 0 1rem; }
+#samification-user-guide .guide-flow { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin-bottom:1rem; }
+#samification-user-guide .guide-flow span { display:inline-flex; align-items:center; gap:.35rem; }
+#samification-user-guide .guide-flow svg { width:18px; height:18px; color:var(--foreground); }
+#samification-user-guide [role=tabpanel] { margin-top:1rem; }
+#samification-user-guide [hidden] { display:none; }
+#samification-user-guide .guide-steps { padding-left:1.4rem; display:grid; gap:1rem; margin:1rem 0; }
+#samification-user-guide strong { font-weight:500; }
+#samification-user-guide .guide-steps p { margin-top:.25rem; }
+#samification-user-guide .guide-note { border-left:2px solid var(--border); padding-left:.75rem; margin-top:1rem; }
+#samification-user-guide .guide-help { display:grid; gap:.3rem; }
+#samification-user-guide dt { font-weight:500; margin-top:.8rem; }
+#samification-user-guide dd { margin-left:0; }
+</style>

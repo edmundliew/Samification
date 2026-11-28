@@ -1,0 +1,5 @@
+﻿"Order ID","Order Date","Task Status","Order Inst","Specialty","Medication Name","Details","Instructions","Note","Strength"
+"DEMO-094","28/10/2026 10:17","Pending","DEMO","VSCARDIO","Rosuvastatin Tablet","PO, 10 MG At bedtime x 84 Days","","FICTIONAL DEMO ONLY - based on screenshot layout; not a patient prescription; demo product strength supplied; night mapped to bedtime for this example","10 MG"
+"DEMO-093","28/10/2026 10:16","Pending","DEMO","VSCARDIO","Empagliflozin Tablet","PO, 25 MG Every morning x 84 Days","","FICTIONAL DEMO ONLY - based on screenshot layout; not a patient prescription; demo product strength supplied","25 MG"
+"DEMO-089","28/10/2026 09:18","Pending","DEMO","VSCARDIO","Vericiguat Tablet","PO, 5 MG Every morning (with meal) x 28 Days","","FICTIONAL DEMO ONLY - based on screenshot layout; not a patient prescription; demo product strength supplied","5 MG"
+"DEMO-082","01/09/2026 17:40","Pending","DEMO","VSCARDIO","Allopurinol Tablet","PO, 100 MG Every morning x 14 Days","","FICTIONAL DEMO ONLY - based on screenshot layout; not a patient prescription; demo product strength supplied","100 MG"
